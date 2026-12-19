@@ -1,151 +1,274 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<title>TGAT Prep สำหรับ Dek70</title>
+<meta name="claude:search" content="แอพฝึกทำข้อสอบ TGAT 1 (การสื่อสารภาษาอังกฤษ), TGAT 2 (การคิดอย่างมีเหตุผล) และ TGAT 3 (สมรรถนะการทำงาน) สำหรับนักเรียน Dek70 ทำโจทย์ทีละข้อ ดูเฉลยละเอียดทันที และสรุปคะแนนท้ายชุด คล้ายแอพติวสอบ TCAS">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>กลับบ้าน — หนังสั้นสยองขวัญ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#e9efe9;--bg:#050708;--blood:#8c1414;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:'Sarabun',sans-serif}
-#wrap{height:100%;display:flex;align-items:center;justify-content:center}
-#screen{position:relative;width:min(100%,calc(100vh*16/9));aspect-ratio:16/9;overflow:hidden;background:#000}
-svg{width:100%;height:100%;display:block}
-#stage{position:absolute;inset:0}
-#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.88))}
-#grain{position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;animation:gr .5s steps(4) infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-@keyframes gr{25%{background-position:40px 20px}50%{background-position:-30px 60px}75%{background-position:70px -40px}}
-#black,#flash{position:absolute;inset:0;pointer-events:none;opacity:1;transition:opacity 1s}
-#black{background:#000}#flash{background:#fff;opacity:0;transition:none}
-#cap{position:absolute;left:6%;right:6%;bottom:7%;text-align:center;font-size:clamp(14px,2.7vw,28px);line-height:1.5;text-shadow:0 2px 10px #000,0 0 3px #000;opacity:0}
-#cap.on{animation:cin .9s forwards}@keyframes cin{to{opacity:1}}
-#nar{position:absolute;left:8%;right:8%;top:6%;text-align:center;font-size:clamp(12px,2.2vw,22px);line-height:1.5;color:#b9c4bb;text-shadow:0 2px 8px #000}
-#bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--blood)}
-.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2em;text-align:center;background:var(--bg);padding:6%}
-.ov[hidden]{display:none}
-h1{font-family:'Mitr',sans-serif;font-weight:500;font-size:clamp(34px,9vw,96px);margin:0;letter-spacing:.04em;color:#dfe8df}
-p{margin:0;max-width:34em;color:#9aa89c;font-size:clamp(13px,2vw,18px);line-height:1.6}
-button{font:600 clamp(14px,2.2vw,20px) 'Sarabun',sans-serif;padding:.7em 2em;color:var(--ink);background:var(--blood);border:0;border-radius:3px;cursor:pointer}
-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#end{background:transparent}
-#end h1{color:#b32020;animation:cin 2s forwards;opacity:0}
-.bob{animation:bob .5s ease-in-out infinite alternate}.bob.fast{animation-duration:.2s}.bob.slow{animation-duration:1.4s}
-@keyframes bob{to{transform:translateY(-.9px)}}
-.sway{animation:sway 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-.flick{animation:fl 3s steps(1) infinite}.flick2{animation:fl 5s steps(1) infinite}
-@keyframes fl{0%{opacity:1}6%{opacity:.1}8%{opacity:1}30%{opacity:.9}32%{opacity:.05}34%{opacity:1}70%{opacity:1}72%{opacity:.2}75%{opacity:1}}
-.approach{transform-box:view-box;transform-origin:80px 62px;animation:ap 15s ease-in forwards}
-@keyframes ap{from{transform:scale(.3)}to{transform:scale(1.7) translateY(4px)}}
-.redp{animation:rp 1.4s ease-in-out infinite;opacity:0}@keyframes rp{50%{opacity:.2}}
-.scroll{animation:sc 1.2s linear infinite}@keyframes sc{to{transform:translateX(-60px)}}
-.dash{animation:ds .4s linear infinite}@keyframes ds{to{stroke-dashoffset:-12}}
-.steam circle{animation:st 3s linear infinite}@keyframes st{from{transform:translateY(0);opacity:.5}to{transform:translateY(-14px);opacity:0}}
-.glow{animation:gl 4s ease-in-out infinite alternate}@keyframes gl{to{opacity:.7}}
-#mf{opacity:0;transition:opacity .12s}
-@media (prefers-reduced-motion:reduce){.flick,.flick2,#grain,.redp{animation:none}}
+:root{--bg:#F3F5FA;--surface:#fff;--ink:#1B2238;--mute:#5B6479;--line:#D9DEEA;--brand:#3446C9;--brand-ink:#fff;--ok:#12805C;--okbg:#E2F5EC;--no:#C73A3A;--nobg:#FBE7E7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12162A;--surface:#1B2140;--ink:#EDF0FA;--mute:#9AA3BE;--line:#2D3559;--brand:#8E9BFF;--brand-ink:#12162A;--ok:#5FD3A3;--okbg:#14352B;--no:#FF8A8A;--nobg:#3B1C24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12162A;--surface:#1B2140;--ink:#EDF0FA;--mute:#9AA3BE;--line:#2D3559;--brand:#8E9BFF;--brand-ink:#12162A;--ok:#5FD3A3;--okbg:#14352B;--no:#FF8A8A;--nobg:#3B1C24;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;line-height:1.7;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:1.9rem;line-height:1.25;margin:8px 0 6px;font-weight:700}
+h2{font-size:1.2rem;margin:0 0 8px}
+p{margin:0 0 10px}.mute{color:var(--mute)}
+.sec{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px;padding:16px 18px;margin:12px 0;color:inherit;font:inherit;cursor:pointer}
+.sec:hover,.sec:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.sec b{font-size:1.1rem}.best{float:right;font-size:.9rem;color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);transition:width .3s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{font:inherit;background:var(--brand);color:var(--brand-ink);border:0;border-radius:6px;padding:10px 20px;font-weight:500;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+.ctx{background:var(--bg);border-left:4px solid var(--line);padding:10px 14px;margin:0 0 12px;white-space:pre-line}
+.q{font-size:1.1rem;font-weight:500;margin-bottom:14px;white-space:pre-line}
+.opt{display:flex;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:11px 14px;margin:8px 0;cursor:pointer}
+.opt span:first-child{font-weight:700;min-width:1.4em}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no)}
+.opt:disabled{cursor:default;opacity:1;color:inherit}
+.exp{margin-top:16px;border-top:2px solid var(--line);padding-top:14px}
+.exp h3{margin:0 0 6px;font-size:1rem}.verdict-ok{color:var(--ok)}.verdict-no{color:var(--no)}
+.score{font-size:3rem;font-weight:700;line-height:1.1}
+.rev{border-top:1px solid var(--line);padding:10px 0}
+.tag{display:inline-block;font-size:.85rem;padding:0 8px;border-radius:10px}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--nobg);color:var(--no)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+main{max-width:760px}
+.hero{position:relative;background:var(--brand);color:var(--brand-ink);border-radius:16px;padding:28px 22px;margin-bottom:16px}.hero h1{margin:0 0 4px}.hero p{margin:0;opacity:.9}
+.theme{position:absolute;right:14px;top:14px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.stats div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font-size:.85rem;color:var(--mute)}.stats b{display:block;font-size:1.5rem;color:var(--ink)}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.tools,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tools{margin-bottom:6px}
+.sec2{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px;margin:14px 0}
+.ic{font-size:1.8rem;width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.sec2 p{margin:2px 0}.sec2 .row{margin-top:10px}
+.btn:disabled{opacity:.4;cursor:default}.btn:hover:not(:disabled){filter:brightness(1.08)}
+.opt:hover:not(:disabled){border-color:var(--brand)}.opt.pick{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--surface))}
+.tm{font-weight:700}.tm.low{color:var(--no)}
+.mk{font:inherit;background:none;border:0;color:var(--brand);cursor:pointer;padding:0 0 10px}
+details.rev summary{cursor:pointer}details.rev p{margin:10px 0 0}
+.goal{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:12px;padding:14px;margin-bottom:12px}.goal .bar{margin:8px 0}
+select{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+:root[data-theme="dark"]{--bg:#0A0E1F;--surface:rgba(255,255,255,.07);--line:rgba(255,255,255,.15);--ink:#EEF1FF;--mute:#A9B2D6;--brand:#9AA9FF;--g1:#7C8CFF;--g2:#B27CFF;--gt:#0A0E1F;--ok:#5FE3B0;--okbg:rgba(60,220,160,.16);--no:#FF9393;--nobg:rgba(255,110,110,.16);--orb1:rgba(124,92,255,.55);--orb2:rgba(0,200,210,.32);--orb3:rgba(255,90,160,.32);--sh:rgba(0,0,0,.35)}
+:root[data-theme="light"]{--bg:#DCE3FF;--surface:rgba(255,255,255,.55);--line:rgba(255,255,255,.8);--ink:#1B2238;--mute:#4D5775;--brand:#4150D9;--g1:#4F5FE0;--g2:#8A5CF0;--gt:#fff;--ok:#0E7A57;--okbg:rgba(18,160,110,.16);--no:#C23B3B;--nobg:rgba(220,70,70,.14);--orb1:rgba(124,92,255,.4);--orb2:rgba(0,190,210,.35);--orb3:rgba(255,120,170,.35);--sh:rgba(60,70,140,.22)}
+body{background:var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 8%,var(--orb1),transparent 42%),radial-gradient(circle at 90% 18%,var(--orb2),transparent 40%),radial-gradient(circle at 55% 100%,var(--orb3),transparent 45%)}
+.card,.sec2,.goal,.stats div,.hero,.btn.ghost,select,.opt,.ctx,.theme{-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--line);box-shadow:0 8px 28px var(--sh),inset 0 1px 0 rgba(255,255,255,.14)}
+.sec2{border-top:1px solid var(--line);border-left:4px solid var(--c);border-radius:18px;transition:transform .2s,border-color .2s}.sec2:hover{transform:translateY(-2px)}
+.card,.goal{border-radius:18px;border-left:1px solid var(--line)}.goal{border-left:4px solid var(--ok)}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--g1) 42%,transparent),color-mix(in srgb,var(--g2) 18%,transparent));color:var(--ink);border-radius:22px}
+.btn{background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--gt);font-weight:600;box-shadow:0 6px 18px color-mix(in srgb,var(--g1) 45%,transparent);border-radius:12px}
+.btn.ghost{background:var(--surface);color:var(--ink);box-shadow:0 8px 28px var(--sh),inset 0 1px 0 rgba(255,255,255,.14)}
+.opt{border-radius:12px}.opt.pick{background:color-mix(in srgb,var(--g1) 22%,transparent)}
+.ctx{background:rgba(255,255,255,.05);border-left:3px solid var(--g1);border-radius:10px}
+.bar{background:rgba(255,255,255,.14)}.bar i{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.exp{border-top:1px solid var(--line)}.ic{background:color-mix(in srgb,var(--c) 28%,transparent)}
+select option{background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
-<div id="wrap"><div id="screen">
-  <div id="stage"></div>
-  <div id="vig"></div><div id="grain"></div>
-  <div id="nar" aria-live="polite"></div>
-  <div id="cap" aria-live="polite"></div>
-  <div id="black"></div><div id="flash"></div>
-  <div id="bar"></div>
-  <div id="end" class="ov" hidden><h1>ข้าวเย็นรออยู่</h1><button id="again" hidden>ดูอีกครั้ง</button></div>
-  <div id="intro" class="ov">
-    <h1>กลับบ้าน</h1>
-    <p>มายมิ้นแค่อยากกลับไปหาแม่ แต่โรงเรียนไม่เหมือนเดิมแล้ว<br>หนังสั้นสยองขวัญ ความยาวประมาณ 2 นาที — แนะนำให้ใส่หูฟังและเปิดเสียง</p>
-    <label style="font-size:clamp(13px,2vw,17px);color:#9aa89c"><input type="checkbox" id="vo" checked> เปิดเสียงพูด (ใช้เสียงภาษาไทยของอุปกรณ์)</label>
-    <p id="vs"></p><button id="test" type="button" style="background:#2a3330">ทดสอบเสียง</button>
-    <button id="go">เล่น</button>
-  </div>
-</div></div>
+<main id="app"></main>
 <script>
-const $=id=>document.getElementById(id);
-const M=(x,y,s=1,c='bob')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${c}"><rect x="-3.4" y="-12" width="2.4" height="12" fill="#20242a"/><rect x="1" y="-12" width="2.4" height="12" fill="#20242a"/><path d="M-5.5-12L5.5-12L7-21L-7-21Z" fill="#1d2b4d"/><rect x="-4.6" y="-28" width="9.2" height="8" fill="#dbe3e7"/><rect x="-7.4" y="-27" width="3.2" height="9" fill="#7a2c2c"/><circle cy="-32" r="4.2" fill="#c3a58f"/><path d="M-4.4-32Q0-38.5 4.4-32L4.4-31Q0-35-4.4-30Z" fill="#0b0b0b"/><path d="M-4-33Q-11-31-8-22" stroke="#0b0b0b" stroke-width="2.2" fill="none"/></g></g>`;
-const Z=(x,y,s=1,d=0)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="sway" style="animation-delay:-${d}s"><rect x="-3.4" y="-12" width="2.4" height="12" fill="#121816"/><rect x="1" y="-12" width="2.4" height="12" fill="#121816"/><path d="M-5-11L5-11L6-27L-4-28Z" fill="#26322c"/><circle cx="2" cy="-31" r="4.2" fill="#6e8a72" transform="rotate(14 2 -31)"/><circle cx="3.2" cy="-31.5" r=".7" fill="#e03232"/><path d="M4-26L14-25M4-23L13-22" stroke="#6e8a72" stroke-width="1.6"/></g></g>`;
-
-const corr=z=>`<rect width="160" height="90" fill="#0b1115"/><polygon points="0,0 160,0 110,22 50,22" fill="#121a1f"/><polygon points="0,90 160,90 110,62 50,62" fill="#1c262c"/><polygon points="0,0 50,22 50,62 0,90" fill="#16222a"/><polygon points="160,0 110,22 110,62 160,90" fill="#16222a"/><rect x="50" y="22" width="60" height="40" fill="#080c0f"/><rect x="74" y="30" width="12" height="32" fill="#0d1a14"/><rect x="76" y="25" width="8" height="3" fill="#59d37c" class="flick"/><path stroke="#0a1013" stroke-width=".6" fill="none" d="M10 10V80M20 14V74M30 17V69M40 20V65M150 10V80M140 14V74M130 17V69M120 20V65"/><rect x="66" y="14" width="28" height="2.5" fill="#d3ecd9" class="flick"/><rect x="72" y="19" width="16" height="1.6" fill="#d3ecd9" class="flick" style="animation-delay:-1.3s"/>${z||''}${M(34,88,1.25)}`;
-
-const yard=()=>{const zs=[[30,74,.8,0],[48,78,.9,.4],[62,72,.7,1],[80,80,1,.8],[96,75,.85,1.2],[112,82,1.05,.2],[70,70,.6,.6],[126,77,.9,1.4]];
-let w='';for(let i=0;i<8;i++)w+=`<rect x="${6+i*13}" y="42" width="7" height="8" fill="#e08a3c" opacity="${i%3?0.15:0.45}"/>`;
-return `<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d12"/><stop offset=".6" stop-color="#6b2417"/><stop offset="1" stop-color="#c0612b"/></linearGradient></defs><rect width="160" height="90" fill="url(#sk)"/><circle cx="125" cy="50" r="10" fill="#e9904a" opacity=".5"/><rect y="34" width="110" height="30" fill="#140c0e"/>${w}<rect y="64" width="160" height="26" fill="#0d0a0a"/><path d="M138 48V70M146 48V70M154 48V70M136 54H160M136 64H160" stroke="#050404" stroke-width="1.4"/>${zs.map(a=>Z(...a)).join('')}<rect x="0" y="68" width="11" height="22" fill="#090707"/>${M(17,88,1.3,'bob slow')}`};
-
-const road=()=>{let l='';for(let k=0;k<5;k++)l+=`<g transform="translate(${k*60} 0)"><path d="M4 74V34H10" stroke="#2a3138" stroke-width="1.2" fill="none"/><circle cx="10" cy="35" r="2" fill="#f6d58a"/><ellipse cx="10" cy="76" rx="16" ry="3" fill="#f6d58a" opacity=".12"/></g>`;
-return `<rect width="160" height="90" fill="#070b14"/><ellipse cx="14" cy="62" rx="40" ry="8" fill="#c24a1c" opacity=".3"/><rect y="72" width="160" height="18" fill="#10151b"/><path d="M0 81H160" stroke="#3a4048" stroke-dasharray="6 6" class="dash"/><g class="scroll">${l}</g>${Z(8,84,1.4,.3)}${Z(22,86,1.2,.9)}${Z(34,84,1,.5)}${M(104,88,1.45,'bob fast')}<rect width="160" height="90" fill="#a01010" class="redp"/>`};
-
-const phone=()=>`<rect width="160" height="90" fill="#05080a"/><ellipse cx="80" cy="45" rx="55" ry="40" fill="#3aa" opacity=".06"/><rect x="58" y="8" width="44" height="74" rx="5" fill="#0a0f12" stroke="#2c3b43"/><rect x="61" y="13" width="38" height="64" rx="2" fill="#0f3040" class="flick2"/><text x="80" y="35" fill="#e8f3f0" font-size="8" text-anchor="middle" font-family="Sarabun,sans-serif">แม่</text><text x="80" y="45" fill="#9bc" font-size="3.4" text-anchor="middle" font-family="Sarabun,sans-serif">กำลังโทร…</text><circle cx="80" cy="62" r="5" fill="#b33"/><text x="96" y="19" fill="#e55" font-size="3.2" text-anchor="end" font-family="Sarabun,sans-serif">3%</text><rect id="pd" x="61" y="13" width="38" height="64" rx="2" fill="#000" opacity="0" style="transition:opacity .4s"/>`;
-
-const house=()=>`<rect width="160" height="90" fill="#04070c"/><circle cx="26" cy="16" r="5" fill="#cfd8e0" opacity=".8"/><ellipse cx="150" cy="66" rx="40" ry="7" fill="#c24a1c" opacity=".22"/><rect y="76" width="160" height="14" fill="#06080b"/><rect x="70" y="36" width="60" height="40" fill="#0c1015"/><polygon points="64,38 100,16 136,38" fill="#070a0d"/><rect x="78" y="46" width="16" height="12" fill="#f2b45a" class="glow"/><rect id="dr" x="108" y="52" width="10" height="24" fill="#141922" style="transition:fill 1.5s"/><path d="M0 74H66M0 80H66M10 70V84M30 70V84M50 70V84" stroke="#10151b" stroke-width="1"/>${M(46,90,1.5,'bob slow')}`;
-
-const kitchen=()=>`<defs><radialGradient id="lg"><stop offset="0" stop-color="#f2b45a" stop-opacity=".55"/><stop offset="1" stop-color="#f2b45a" stop-opacity="0"/></radialGradient></defs><rect width="160" height="90" fill="#1a1410"/><rect y="68" width="160" height="22" fill="#0f0b09"/><rect x="14" y="14" width="26" height="22" fill="#1b2a3a"/><circle cx="80" cy="30" r="38" fill="url(#lg)" class="glow"/><path d="M80 0V16" stroke="#000"/><circle cx="80" cy="18" r="3" fill="#ffd89a"/><rect x="84" y="46" width="60" height="26" fill="#241b15"/><rect x="108" y="40" width="14" height="8" fill="#3a3430"/><g class="steam" fill="#cfc9c0"><circle cx="112" cy="38" r="2"/><circle cx="116" cy="38" r="2.4" style="animation-delay:-1s"/><circle cx="114" cy="38" r="1.8" style="animation-delay:-2s"/></g><rect x="52" y="62" width="30" height="3" fill="#2b211a"/><rect x="58" y="58" width="8" height="4" fill="#0a0a0a"/><path d="M59 58L62 61L65 58M62 58V62" stroke="#bbb" stroke-width=".3" fill="none"/><g transform="translate(100 82) scale(1.9)"><g class="sway" style="animation-duration:5s"><rect x="-3.4" y="-12" width="2.4" height="12" fill="#17110e"/><rect x="1" y="-12" width="2.4" height="12" fill="#17110e"/><path d="M-6-12L6-12L7-27L-7-27Z" fill="#4b3f58"/><path d="M-5-14L5-14L5-26L-5-26Z" fill="#b9ab94"/><rect x="-8" y="-27" width="2.4" height="12" fill="#4b3f58"/><rect x="5.6" y="-27" width="2.4" height="12" fill="#4b3f58"/><circle cy="-32" r="4.6" fill="#0a0807"/><rect x="-4.6" y="-33" width="9.2" height="15" rx="3" fill="#0a0807"/><g id="mf"><circle cy="-32" r="4.2" fill="#cfd6c8"/><circle cx="-1.6" cy="-32.6" r=".8" fill="#e01818"/><circle cx="1.6" cy="-32.6" r=".8" fill="#e01818"/><ellipse cy="-29.6" rx="1.3" ry="1.8" fill="#300"/></g></g></g>${M(34,88,1.7,'bob slow')}`;
-
-/* audio */
-let ac,dg,nb,running=false,timers=[],bt,st,ht,ni=0,mood={};
-const out=n=>n.connect(ac.destination);
-function audioInit(){if(ac){dg.gain.value=.06;return}
-ac=new (window.AudioContext||window.webkitAudioContext)();
-nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-dg=ac.createGain();dg.gain.value=.06;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=180;
-[55,55.8].forEach(fr=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(f);o.start()});
-f.connect(dg);out(dg);
-const w=ac.createBufferSource();w.buffer=nb;w.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=300;const wg=ac.createGain();wg.gain.value=.04;w.connect(bp).connect(wg);out(wg);w.start()}
-function env(g,t,a,dur,peak){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.001,t+dur)}
-function thump(){const t=ac.currentTime;[0,.18].forEach((dl,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(70,t+dl);o.frequency.exponentialRampToValueAtTime(35,t+dl+.15);env(g,t+dl,.01,.2,i?.25:.4);o.connect(g);out(g);o.start(t+dl);o.stop(t+dl+.25)})}
-function tick(){const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;f.type='lowpass';f.frequency.value=420;env(g,t,.02,.3,.18);s.connect(f).connect(g);out(g);s.start(t,Math.random(),.35)}
-function buzz(){if(!ac)return;const t=ac.currentTime;[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=140;g.gain.setValueAtTime(.08,t+d);g.gain.setValueAtTime(0,t+d+.2);o.connect(g);out(g);o.start(t+d);o.stop(t+d+.25)})}
-const notes=[392,440,392,330,349,330,294,330];
-function note(){const t=ac.currentTime,o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),g=ac.createGain();o.frequency.value=notes[ni++%notes.length]*(ni%5?1:.99);l.frequency.value=5;lg.gain.value=4;l.connect(lg).connect(o.frequency);env(g,t,.1,.9,.05);o.connect(g);out(g);o.start(t);l.start(t);o.stop(t+1);l.stop(t+1)}
-function scare(){if(!ac)return;const t=ac.currentTime;dg.gain.value=0;
-const s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;h.type='highpass';h.frequency.value=900;g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);s.connect(h).connect(g);out(g);s.start(t);
-const o=ac.createOscillator(),og=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(600,t);o.frequency.exponentialRampToValueAtTime(2200,t+1);og.gain.setValueAtTime(.35,t);og.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(og);out(og);o.start(t);o.stop(t+1.3)}
-function loops(){if(!running)return;
-(function b(){if(!running)return;if(mood.bpm)thump();bt=setTimeout(b,60000/(mood.bpm||60))})();
-(function s(){if(!running)return;if(mood.shuf)tick();st=setTimeout(s,500+Math.random()*700)})();
-(function h(){if(!running)return;if(mood.hum)note();ht=setTimeout(h,750)})()}
-
-/* film */
-const cap=t=>{const c=$('cap');c.classList.remove('on');if(!t)return;c.textContent=t;void c.offsetWidth;c.classList.add('on')};
-const nar=t=>{$('nar').textContent=t};let voice=null;const hasTTS='speechSynthesis' in window;
-function vstat(){const e=$('vs');if(!e)return;e.textContent=!hasTTS?'เบราว์เซอร์นี้ไม่รองรับเสียงพูด':voice?'พบเสียงภาษาไทย: '+voice.name:'ยังไม่พบเสียงภาษาไทยในอุปกรณ์นี้ ถ้ากดทดสอบแล้วไม่มีเสียง จะเห็นเฉพาะซับไตเติล'}
-function pickVoice(){voice=(speechSynthesis.getVoices()||[]).find(x=>/^th/i.test(x.lang))||null;vstat()}
-if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t,v){if(!hasTTS||!$('vo').checked)return;
-const u=new SpeechSynthesisUtterance(t.replace(/[“”]/g,'').replace(/—/g,' ').replace(/…/g,' ... '));u.lang='th-TH';if(voice)u.voice=voice;
-const p={m:[1.5,1],o:[1,.8],v:[.6,.8]}[v||'v'];u.pitch=p[0];u.rate=p[1];speechSynthesis.speak(u)}
-const fadeIn=()=>{const b=$('black');b.style.transition='none';b.style.opacity=1;void b.offsetWidth;b.style.transition='opacity 1s';b.style.opacity=0};
-const fadeOut=()=>{const b=$('black');b.style.transition='opacity .8s';b.style.opacity=1};
-const scenes=[
-{d:16,bpm:55,nar:[[2,'ฉันจำได้ วันนั้นเป็นวันศุกร์ธรรมดา'],[6,'ฉันแค่อยากกลับบ้านไปหาแม่']],svg:()=>corr(),caps:[[1,'วันศุกร์ 16:47 น. โรงเรียนเซนต์เทเรซา'],[5,'มายมิ้นเพิ่งเลิกเรียนพิเศษ'],[9.5,'มือถือสั่น — ข้อความจากแม่'],[12.5,'“กลับบ้านเร็วๆ นะลูก แม่ทำต้มจืดไว้รอ”','o']],ev:[[9,buzz]]},
-{d:15,bpm:72,shuf:1,nar:[[2,'ไม่มีใครรู้ว่าทุกอย่างเริ่มตอนไหน'],[6.5,'แล้วฉันก็ได้ยินเสียงที่ไม่ใช่เสียงคน']],svg:()=>corr(`<g class="approach">${Z(80,62,1)}</g><rect width="160" height="90" fill="#a01010" class="redp"/>`),caps:[[1,'เสียงประกาศของโรงเรียนขาดหายไปกลางประโยค'],[5,'ไฟดับ แล้วติด แล้วดับ'],[9,'มีเสียงลากเท้าอยู่ปลายทางเดิน'],[12,'มายมิ้นกลั้นหายใจ']]},
-{d:16,bpm:82,nar:[[2,'คนที่เคยนั่งข้างฉันในห้องเรียน ยืนอยู่ตรงนั้น'],[7,'แววตาของพวกเขาว่างเปล่า']],svg:yard,caps:[[1,'สนามโรงเรียน — คนที่เคยเป็นเพื่อนยืนอยู่เต็มลาน'],[6,'ทุกคนหันหน้าไปทางเดียวกัน'],[10,'ประตูโรงเรียนอยู่อีกฝั่งของสนาม'],[13,'มายมิ้นถอดรองเท้า แล้ววิ่ง']]},
-{d:16,bpm:135,shuf:1,nar:[[2,'ฉันไม่กล้าหยุดวิ่ง'],[6,'แม่รออยู่ ฉันต้องไปให้ถึง']],svg:road,caps:[[1,'เธอวิ่งตามถนนที่ไม่มีรถสักคัน'],[5,'เสียงเท้าข้างหลังเริ่มมากขึ้น'],[9,'ไม่หันกลับไปมอง'],[12.5,'ชั่วโมงก่อน ยังเป็นวันศุกร์ธรรมดา']]},
-{d:16,bpm:92,svg:phone,caps:[[1,'แบตเตอรี่ 3%'],[4,'โทรออก: แม่'],[7,'“มิ้น… ลูกอยู่ไหน”','o'],[10,'“กำลังกลับค่ะแม่ แม่อย่าเปิดประตูให้ใครนะ”','m'],[13,'“แม่รออยู่ในครัวนะลูก”','o']],ev:[[15,()=>{const p=$('pd');if(p)p.setAttribute('opacity',1)}]]},
-{d:14,bpm:62,nar:[[2,'บ้านเงียบกว่าที่ควรจะเป็น'],[5.5,'แต่ไฟในครัวยังเปิดอยู่ ฉันเลยโล่งใจ']],svg:house,caps:[[1,'บ้านเลขที่ 27 ไฟในครัวยังเปิดอยู่'],[5,'ประตูไม่ได้ล็อก'],[9,'“แม่… หนูกลับมาแล้ว”','m'],[12,'ไม่มีเสียงตอบ']],ev:[[8,()=>{const d=$('dr');if(d)d.style.fill='#f2b45a'}]]},
-{d:27,bpm:58,hum:1,nar:[[2.5,'ทุกอย่างเหมือนเดิม'],[5.5,'ยกเว้นบางอย่างที่ฉันยังไม่ทันสังเกต']],svg:kitchen,caps:[[1,'กลิ่นต้มจืดลอยอยู่ทั่วห้อง'],[5,'แม่ยืนหันหลังอยู่หน้าเตา'],[8.5,'ฮัมเพลงเบาๆ เหมือนทุกวัน'],[12,'บนโต๊ะ มีโทรศัพท์ของแม่ จอแตก แบตหมดเกลี้ยง'],[14.5,'แล้วใครรับสายเมื่อกี้…'],[17,'“แม่…?”','m']],
- ev:[[17.5,()=>{$('mf').style.opacity=1;mood.hum=0}],[19.4,()=>{mood.bpm=0;scare();const f=$('flash');f.style.opacity=1;setTimeout(()=>f.style.opacity=0,120)}],[19.9,()=>{cap('');const b=$('black');b.style.transition='none';b.style.opacity=1}],[22,()=>{$('end').hidden=false}],[26,()=>{$('again').hidden=false}]]}
+const SECTIONS=[
+{id:"t1",name:"TGAT 1 การสื่อสารภาษาอังกฤษ",desc:"บทสนทนา คำศัพท์ และการอ่านจับใจความ",color:"#3446C9",qs:[
+{ctx:"A: I’m so sorry I’m late. My bus broke down on the way here.\nB: ______",q:"เลือกประโยคที่เหมาะสมที่สุดในการตอบ B",o:["Don’t worry about it. Please take a seat.","You should have taken a taxi.","That’s why I hate buses.","Why didn’t you call me earlier?"],a:0,
+e:"โจทย์ถามการตอบสนองทางสังคม (social response) เมื่ออีกฝ่ายขอโทษ A ขอโทษที่มาสาย เหตุผลคือรถเสีย ซึ่งควบคุมไม่ได้ คำตอบที่สุภาพและให้อภัยคือข้อ 1 (ไม่เป็นไร เชิญนั่งก่อน)\nข้อ 2 เป็นการตำหนิ ข้อ 3 เป็นการบ่นที่ไม่เกี่ยวกับความรู้สึกของ A ข้อ 4 ฟังเหมือนซักไซ้ซึ่งไม่เหมาะกับสถานการณ์ที่อีกฝ่ายกำลังขอโทษ\nเคล็ดลับ: ข้อสอบบทสนทนามักให้เลือกประโยคที่สุภาพและต่อเนื่องกับบริบทที่สุด"},
+{ctx:"The new attendance policy will be ______ next month, so all employees should prepare for the change.",q:"เลือกคำที่เติมช่องว่างได้ถูกต้องที่สุด",o:["implemented","imagined","inherited","interrupted"],a:0,
+e:"ประโยคพูดถึงนโยบายใหม่ที่จะ “เริ่มใช้” เดือนหน้า คำที่สื่อความหมายนี้คือ implemented (นำไปปฏิบัติใช้) และเข้ากับ policy ตามหลัก collocation\nimagined = จินตนาการ, inherited = ได้รับสืบทอด, interrupted = ถูกขัดจังหวะ ซึ่งไม่สื่อความว่านโยบายเริ่มบังคับใช้\nเคล็ดลับ: ดูคำที่มาอยู่ด้วยกัน (policy + implemented) และเบาะแสท้ายประโยค (prepare for the change)"},
+{ctx:"NOTICE\nDuring exam week, the library will close at 6 p.m. on weekdays but will stay open until 10 p.m. on Saturdays. Book borrowing is not available on Sundays.",q:"ข้อใดถูกต้องตามประกาศ",o:["The library is open until 10 p.m. every day.","Students can borrow books on Sundays.","The library closes earlier on weekdays than on Saturdays.","The library is closed on Saturdays."],a:2,
+e:"เทียบกับประกาศทีละข้อ: วันธรรมดาปิด 18.00 น. วันเสาร์ปิด 22.00 น. ดังนั้นวันธรรมดาปิดเร็วกว่าวันเสาร์ ตรงกับข้อ 3\nข้อ 1 ผิด เพราะเปิดถึง 22.00 น. เฉพาะวันเสาร์ ข้อ 2 ผิด เพราะวันอาทิตย์ยืมหนังสือไม่ได้ ข้อ 4 ผิด เพราะวันเสาร์ยังเปิดอยู่\nเคล็ดลับ: ข้อสอบอ่านประกาศมักหลอกด้วยคำว่า every / only / not ให้ขีดเส้นใต้ก่อนตอบ"}]},
+{id:"t2",name:"TGAT 2 การคิดอย่างมีเหตุผล",desc:"อนุกรม ตรรกะ และการคำนวณเชิงข้อมูล",color:"#B45309",qs:[
+{q:"2, 6, 12, 20, 30, ?\nตัวเลขถัดไปคืออะไร",o:["40","42","44","36"],a:1,
+e:"หาผลต่างของแต่ละคู่: 6−2=4, 12−6=6, 20−12=8, 30−20=10 ผลต่างเพิ่มขึ้นทีละ 2 ดังนั้นผลต่างถัดไปคือ 12 และ 30+12=42\nอีกวิธีคือสังเกตว่าแต่ละพจน์เท่ากับ n(n+1): 1×2, 2×3, 3×4, 4×5, 5×6 พจน์ที่ 6 คือ 6×7=42\nเคล็ดลับ: ถ้าผลต่างไม่คงที่ ให้หาผลต่างชั้นที่สอง"},
+{q:"ข้อมูล: สมาชิกชมรมดนตรีทุกคนชอบฟังเพลง\nข้อเท็จจริง: นิดไม่ชอบฟังเพลง\nข้อใดสรุปได้ถูกต้องที่สุด",o:["นิดเป็นสมาชิกชมรมดนตรี","นิดไม่ใช่สมาชิกชมรมดนตรี","ทุกคนที่ชอบฟังเพลงเป็นสมาชิกชมรมดนตรี","นิดอาจเป็นสมาชิกชมรมดนตรีได้"],a:1,
+e:"เขียนเป็นเงื่อนไข: ถ้าเป็นสมาชิกชมรม แล้วชอบฟังเพลง นิดไม่ชอบฟังเพลง จึงเป็นการปฏิเสธผลของเงื่อนไข ซึ่งสรุปย้อนได้ว่านิดไม่ใช่สมาชิก (contrapositive)\nข้อ 1 ขัดกับข้อมูล ข้อ 3 เป็นการกลับเงื่อนไขซึ่งไม่จริงเสมอ ข้อ 4 ผิดเพราะถ้าเป็นสมาชิกต้องชอบฟังเพลง\nเคล็ดลับ: ถ้า P แล้ว Q เท่ากับ ถ้าไม่ Q แล้วไม่ P ส่วนการกลับเงื่อนไขอย่างเดียวใช้ไม่ได้"},
+{q:"เสื้อตัวหนึ่งติดป้ายราคา 1,500 บาท ร้านลดราคา 20% จากราคาป้าย แล้วลดเพิ่มอีก 10% จากราคาที่ลดแล้ว ต้องจ่ายกี่บาท",o:["1,050 บาท","1,080 บาท","1,100 บาท","1,200 บาท"],a:1,
+e:"ลดครั้งแรก 20% เหลือ 80% ของ 1,500 = 1,200 บาท จากนั้นลดอีก 10% เหลือ 90% ของ 1,200 = 1,080 บาท\nกับดักคือข้อ 1 ที่บวกเป็นลด 30% (1,500×0.7=1,050) ซึ่งผิด เพราะส่วนลดครั้งที่สองคิดจากราคาใหม่ ไม่ใช่ราคาป้าย ลดซ้อนเท่ากับ 0.8×0.9=0.72 หรือลดรวม 28%\nเคล็ดลับ: ส่วนลดซ้อนให้คูณกัน อย่าบวกกัน"}]},
+{id:"t3",name:"TGAT 3 สมรรถนะการทำงาน",desc:"สถานการณ์จำลอง ทำงานร่วมกับผู้อื่น และการแก้ปัญหา",color:"#0F7B6C",qs:[
+{ctx:"คุณทำโปรเจกต์กลุ่ม 4 คน เหลือเวลา 3 วันก่อนส่ง แต่สมาชิกคนหนึ่งยังไม่ส่งงานส่วนของเขาและไม่ตอบแชต",q:"สิ่งแรกที่ควรทำคืออะไร",o:["รีบทำส่วนของเขาแทนทั้งหมดโดยไม่บอกใคร","ติดต่อเขาโดยตรงเพื่อถามปัญหา แล้วตกลงแผนและกำหนดส่งใหม่ร่วมกัน","โพสต์ในกลุ่มว่าเขาไม่รับผิดชอบ","แจ้งอาจารย์ทันทีให้ตัดชื่อเขาออก"],a:1,
+e:"หลักของสมรรถนะนี้คือการสื่อสารตรงไปตรงมาด้วยความเคารพ และแก้ปัญหาที่ต้นเหตุ ข้อ 2 ทำให้ได้ข้อมูลว่าเขาติดปัญหาอะไร ช่วยรักษาความสัมพันธ์ในทีม และยังทันเวลา\nข้อ 1 ทำให้ปัญหาซ่อนอยู่และตัวคุณแบกภาระเกินไป ข้อ 3 สร้างความขัดแย้งต่อหน้าคนอื่น ข้อ 4 รุนแรงเกินไปเมื่อยังไม่ได้ลองคุยกัน\nเคล็ดลับ: ตัวเลือกที่ดีมักคุยก่อน ช่วยกันวางแผน และยังมีทางเลือกสำรองหากไม่ได้ผล"},
+{ctx:"ในที่ประชุมทีม หัวหน้าวิจารณ์งานนำเสนอของคุณว่าข้อมูลสำคัญบางส่วนไม่ชัดเจน",q:"คุณควรตอบสนองอย่างไรดีที่สุด",o:["อธิบายว่าคนอื่นก็ทำผิดเหมือนกัน","เงียบและเก็บความรู้สึกไว้ ไม่ถามอะไรต่อ","รับฟัง ถามว่าส่วนไหนควรปรับ และนำไปแก้ไขพร้อมกำหนดเวลา","โต้แย้งทันทีว่าหัวหน้าเข้าใจผิด"],a:2,
+e:"สมรรถนะด้านการเรียนรู้และการปรับตัวคือเปิดรับ feedback และนำไปพัฒนา ข้อ 3 แสดงทั้งการรับฟัง การถามให้ชัด และการลงมือแก้ไข\nข้อ 1 เป็นการแก้ตัว ข้อ 2 ทำให้ไม่ได้ข้อมูลที่จะปรับปรุง ข้อ 4 ทำให้บรรยากาศแย่ และไม่ได้ตรวจก่อนว่าข้อวิจารณ์มีเหตุผลหรือไม่\nเคล็ดลับ: เลือกคำตอบที่เปลี่ยน feedback เป็นการกระทำที่ชัดเจน"},
+{ctx:"คุณได้รับมอบหมายงานที่ไม่เคยทำมาก่อน มีเวลา 1 สัปดาห์ และผู้ที่เคยทำงานนี้อยู่ในแผนกเดียวกัน",q:"แนวทางใดเหมาะสมที่สุด",o:["รับงานแล้วลองทำเองจนถึงวันสุดท้าย เพื่อไม่ให้ใครรบกวน","ปฏิเสธงานทันทีเพราะไม่มีประสบการณ์","ศึกษาข้อมูลเบื้องต้น วางแผนงาน ขอคำแนะนำจากผู้มีประสบการณ์ และรายงานความคืบหน้าเป็นระยะ","ให้เพื่อนร่วมงานทำให้ทั้งหมด แล้วส่งในนามตัวเอง"],a:2,
+e:"งานใหม่ต้องใช้ทั้งความริเริ่มและการขอความช่วยเหลืออย่างเหมาะสม ข้อ 3 ครบทั้งการเรียนรู้ด้วยตนเอง การวางแผน การใช้ทรัพยากรที่มี และการสื่อสารความคืบหน้าเพื่อให้แก้ปัญหาได้ทันก่อนส่ง\nข้อ 1 เสี่ยงงานล่าช้าโดยไม่มีใครรู้ ข้อ 2 ขาดความกล้าที่จะเรียนรู้ ข้อ 4 ขาดความซื่อสัตย์และความรับผิดชอบ\nเคล็ดลับ: ข้อสอบ TGAT 3 มักให้คะแนนสูงกับคำตอบที่มีความรับผิดชอบ ซื่อสัตย์ และสื่อสารกับทีม"}]}
 ];
-const total=scenes.reduce((a,s)=>a+s.d,0);
-function at(ms,f){timers.push(setTimeout(f,ms))}
-function stop(){if(hasTTS)speechSynthesis.cancel();running=false;timers.forEach(clearTimeout);clearTimeout(bt);clearTimeout(st);clearTimeout(ht);timers=[]}
-function start(){stop();audioInit();if(ac.state==='suspended')ac.resume();
-$('intro').hidden=true;$('end').hidden=true;$('again').hidden=true;$('stage').innerHTML='';cap('');nar('');
-running=true;mood={};loops();const t0=performance.now();
-(function p(){if(!running)return;$('bar').style.width=Math.min(100,(performance.now()-t0)/total/10)+'%';requestAnimationFrame(p)})();
-let c=0;scenes.forEach((s,i)=>{
- at(c*1000,()=>{$('stage').innerHTML=`<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ฉากที่ ${i+1}">${s.svg()}</svg>`;mood.bpm=s.bpm;mood.shuf=!!s.shuf;mood.hum=!!s.hum;if(i===scenes.length-1)dg.gain.value=.04;fadeIn()});
- s.caps.forEach(([t,x,v])=>at((c+t)*1000,()=>{cap(x);if(v)say(x,v)}));
- (s.nar||[]).forEach(([t,x])=>{at((c+t)*1000,()=>{nar(x);say(x,'v')});at((c+t+3.8)*1000,()=>nar(''))});
- if(i<scenes.length-1){at((c+s.d-1.4)*1000,()=>cap(''));at((c+s.d-.8)*1000,fadeOut)}
- (s.ev||[]).forEach(([t,f])=>at((c+t)*1000,f));
- c+=s.d});
+const app=document.getElementById("app");
+let best={};try{best=JSON.parse(localStorage.getItem("tgat-best")||"{}")}catch(e){}
+let S=null;
+const L=["ก","ข","ค","ง"];
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function home(){
+S=null;
+app.innerHTML=`<h1>TGAT Prep สำหรับ Dek70</h1><p class="mute">เลือกวิชาที่อยากฝึก ทำทีละข้อ แล้วอ่านเฉลยละเอียดได้ทันทีหลังตอบ</p>`+
+SECTIONS.map(s=>`<button class="sec" style="--c:${s.color}" data-id="${s.id}"><span class="best">${best[s.id]!=null?"คะแนนสูงสุด "+best[s.id]+"/"+s.qs.length:"ยังไม่เคยทำ"}</span><b>${s.name}</b><p class="mute" style="margin:4px 0 0">${s.desc} · ${s.qs.length} ข้อ</p></button>`).join("");
+app.querySelectorAll(".sec").forEach(b=>b.onclick=()=>start(b.dataset.id));
 }
-vstat();$('test').onclick=()=>say('สวัสดี มายมิ้นกลับมาแล้ว','m');$('go').onclick=start;$('again').onclick=start;
+function start(id){S={sec:SECTIONS.find(s=>s.id===id),i:0,ans:[]};quiz();window.scrollTo(0,0)}
+function quiz(){
+const {sec,i}=S,q=sec.qs[i],done=S.ans[i]!==undefined;
+let h=`<div class="top"><button class="btn ghost" id="back">กลับหน้าหลัก</button><span class="mute">ข้อ ${i+1} จาก ${sec.qs.length}</span></div><div class="bar"><i style="width:${(i+(done?1:0))/sec.qs.length*100}%"></i></div><h2>${sec.name}</h2><div class="card">`;
+if(q.ctx)h+=`<div class="ctx">${esc(q.ctx)}</div>`;
+h+=`<div class="q">${esc(q.q)}</div>`;
+q.o.forEach((o,k)=>{let c="";if(done){if(k===q.a)c="ok";else if(k===S.ans[i])c="no"}
+h+=`<button class="opt ${c}" data-k="${k}" ${done?"disabled":""}><span>${L[k]}.</span><span>${esc(o)}</span></button>`});
+if(done){const r=S.ans[i]===q.a;
+h+=`<div class="exp"><h3 class="${r?"verdict-ok":"verdict-no"}">${r?"ถูกต้อง":"ยังไม่ถูก เฉลยคือข้อ "+L[q.a]}</h3><p>${esc(q.e).replace(/\n/g,"<br><br>")}</p></div>`}
+h+=`</div>`;
+if(done)h+=`<p style="text-align:right;margin-top:16px"><button class="btn" id="next">${i+1<sec.qs.length?"ข้อถัดไป":"ดูสรุปคะแนน"}</button></p>`;
+app.innerHTML=h;
+document.getElementById("back").onclick=home;
+app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.k;quiz()});
+const n=document.getElementById("next");
+if(n)n.onclick=()=>{if(i+1<sec.qs.length){S.i++;quiz();window.scrollTo(0,0)}else result()};
+}
+function result(){
+const {sec,ans}=S,sc=ans.filter((a,k)=>a===sec.qs[k].a).length;
+if(best[sec.id]==null||sc>best[sec.id]){best[sec.id]=sc;try{localStorage.setItem("tgat-best",JSON.stringify(best))}catch(e){}}
+const pct=Math.round(sc/sec.qs.length*100);
+app.innerHTML=`<h2>${sec.name}</h2><div class="card"><div class="score">${sc}/${sec.qs.length}</div><p class="mute">คิดเป็น ${pct}% ${pct===100?"ยอดเยี่ยมมาก":pct>=60?"ทำได้ดี ทบทวนข้อที่พลาดต่อได้เลย":"ลองอ่านเฉลยแล้วทำใหม่อีกรอบ"}</p>`+
+sec.qs.map((q,k)=>{const r=ans[k]===q.a;return `<div class="rev"><span class="tag ${r?"ok":"no"}">ข้อ ${k+1} ${r?"ถูก":"ผิด"}</span> ${esc(q.q).split("\n")[0]}${r?"":`<br><span class="mute">คุณตอบข้อ ${L[ans[k]]} คำตอบที่ถูกคือข้อ ${L[q.a]}</span>`}</div>`}).join("")+
+`</div><p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">ทำชุดนี้อีกครั้ง</button><button class="btn ghost" id="home">เลือกวิชาอื่น</button></p>`;
+document.getElementById("again").onclick=()=>start(sec.id);
+document.getElementById("home").onclick=home;
+window.scrollTo(0,0);
+}
+home();
+</script>
+<script>
+const MORE={
+t1:[
+{ctx:"A: Would you mind closing the window? It’s freezing in here.\nB: ______",q:"เลือกคำตอบที่ตอบรับคำขออย่างถูกต้อง",o:["Not at all. I’ll close it now.","Yes, of course. I’ll close it.","No, I don’t want to.","I mind, so please close it."],a:0,e:"Would you mind ...? แปลว่า “คุณรังเกียจไหม” ถ้าจะตกลงต้องตอบปฏิเสธว่า Not at all (ไม่รังเกียจเลย) ข้อ 2 ตอบ Yes ซึ่งแปลว่ารังเกียจ จึงขัดกับ I’ll close it ข้อ 3 และ 4 เป็นการปฏิเสธหรือสับสนความหมาย"},
+{q:"If I ______ more time, I would travel around Thailand.",o:["have","had","will have","would have"],a:1,e:"ประโยคมี would ในอนุประโยคหลัก แสดงสถานการณ์สมมติที่ไม่เป็นจริงในปัจจุบัน (Conditional type 2) โครงสร้างคือ If + past simple, would + V1 จึงเติม had ข้อ 1 ใช้กับ type 1 ข้อ 3 และ 4 ใช้ will/would ในอนุประโยค if ไม่ได้"},
+{ctx:"Mina usually walks to school, but today she took a taxi because it was raining heavily.",q:"Why did Mina take a taxi today?",o:["She was late for class.","The weather was bad.","She dislikes walking.","Her school is far away."],a:1,e:"คำว่า because เชื่อมสาเหตุ: it was raining heavily = ฝนตกหนัก ตรงกับ the weather was bad ข้ออื่นไม่มีในเนื้อความ และ usually walks บอกว่าปกติเธอเดินไปได้ จึงไม่ใช่เพราะโรงเรียนไกลหรือไม่ชอบเดิน"}],
+t2:[
+{q:"1, 1, 2, 3, 5, 8, ?\nตัวเลขถัดไปคืออะไร",o:["11","12","13","14"],a:2,e:"นี่คืออนุกรมฟีโบนัชชี แต่ละพจน์เท่ากับผลบวกของสองพจน์ก่อนหน้า: 3+5=8 และ 5+8=13 ข้อ 1-2 และ 4 ไม่ตรงกับกฎนี้"},
+{q:"อัตราส่วนนักเรียนชายต่อหญิงในห้องเป็น 3:2 ห้องนี้มีนักเรียน 40 คน มีนักเรียนหญิงกี่คน",o:["12","16","24","20"],a:1,e:"อัตราส่วนรวม 3+2=5 ส่วน นักเรียน 40 คน ส่วนละ 40÷5=8 คน หญิงมี 2 ส่วน = 16 คน ข้อ 3 (24) คือจำนวนชาย"},
+{q:"รถยนต์วิ่งด้วยความเร็ว 60 กม./ชม. นาน 2.5 ชั่วโมง แล้ววิ่งต่อด้วย 40 กม./ชม. นาน 1.5 ชั่วโมง ความเร็วเฉลี่ยตลอดทางเป็นกี่ กม./ชม.",o:["50","52.5","55","48"],a:1,e:"ระยะทางรวม = 60×2.5 + 40×1.5 = 150 + 60 = 210 กม. เวลารวม 4 ชม. ความเร็วเฉลี่ย 210÷4 = 52.5 กม./ชม. ข้อ 1 คือกับดักที่เฉลี่ยตัวเลขความเร็วตรงๆ ซึ่งใช้ไม่ได้เมื่อเวลาที่ใช้ไม่เท่ากัน"}],
+t3:[
+{ctx:"ทีมต้องเลือกแนวทางทำงานเพียงแบบเดียว และเพื่อนเสนอวิธีที่ต่างจากของคุณ",q:"คุณควรทำอย่างไร",o:["ยืนยันวิธีของตัวเองเพราะคิดมาก่อน","ยอมตามเพื่อนทันทีเพื่อไม่ให้เกิดปัญหา","ฟังเหตุผล เทียบข้อดีข้อเสียกับเป้าหมายของทีม แล้วตัดสินใจร่วมกัน","ให้หัวหน้าเลือกให้โดยไม่เสนอความเห็น"],a:2,e:"ทักษะการทำงานร่วมกันคือใช้เหตุผลและเป้าหมายของทีมเป็นเกณฑ์ ไม่ใช่ตัวบุคคล ข้อ 3 เปิดรับความเห็นและยังได้ข้อสรุป ข้อ 1 ยึดตัวเอง ข้อ 2 ละทิ้งความเห็นตัวเอง ข้อ 4 ไม่รับผิดชอบส่วนร่วม"},
+{ctx:"คุณประเมินเวลาผิด ทำให้งานจะเสร็จช้ากว่ากำหนด 2 วัน และหัวหน้ายังไม่ทราบ",q:"ควรทำอะไร",o:["เงียบไว้ก่อนแล้วเร่งทำให้ทัน","แจ้งหัวหน้าทันที พร้อมสาเหตุและแผนแก้ไข","โทษว่างานยากเกินคาด","ลดคุณภาพงานลงโดยไม่บอกใคร"],a:1,e:"ความซื่อสัตย์และความรับผิดชอบคือแจ้งปัญหาเร็วพร้อมทางแก้ เพื่อให้หัวหน้าวางแผนต่อได้ ข้อ 1 และ 4 ซ่อนปัญหา ข้อ 3 เป็นการโยนความผิด"},
+{ctx:"เพื่อนร่วมงานใหม่ดูสับสนกับระบบที่คุณใช้เป็นประจำ",q:"แนวทางที่เหมาะที่สุดคือข้อใด",o:["ปล่อยให้เรียนรู้เอง","ทำงานนั้นแทนให้ทั้งหมด","เข้าไปถามว่าต้องการให้ช่วยอะไร แล้วแนะนำขั้นตอนหลัก","แจ้งหัวหน้าว่าเขาทำงานช้า"],a:2,e:"การเอาใจใส่และสนับสนุนผู้อื่นคือเสนอความช่วยเหลือที่ตรงจุดและเคารพความสามารถของเขา ข้อ 3 ช่วยให้เขาเรียนรู้ ข้อ 1 ไม่ใส่ใจ ข้อ 2 ทำให้เขาพึ่งพา ข้อ 4 ตัดสินเร็วเกินไป"}]};
+const X1=[
+{q:'She has been living in Chiang Mai ______ 2020.',o:['for','since','during','from'],a:1,e:'since ใช้กับจุดเวลาที่เริ่มต้น (2020) ส่วน for ใช้กับช่วงเวลา เช่น for five years ส่วน during และ from ไม่เข้ากับ present perfect continuous แบบนี้'},
+{ctx:'A: How about going to the movies tonight?\nB: ______ I have to finish my report.',q:'เลือกประโยคที่เหมาะสมที่สุด',o:['Sounds great!','I’m afraid I can’t.','You’re welcome.','It’s my pleasure.'],a:1,e:'B ปฏิเสธคำชวนเพราะต้องทำรายงาน จึงเหมาะกับ I’m afraid I can’t ข้อ 1 คือการตอบรับ ซึ่งขัดกับประโยคถัดไป ข้อ 3 และ 4 ใช้ตอบคำขอบคุณ'},
+{q:'The company decided to ______ the meeting because the manager was sick.',o:['postpone','promote','prevent','pretend'],a:0,e:'postpone = เลื่อนออกไป เหมาะกับเหตุผลว่าผู้จัดการป่วย promote = เลื่อนตำแหน่ง prevent = ป้องกัน pretend = แกล้งทำ ซึ่งไม่เข้ากับ meeting'},
+{ctx:'Please keep your receipt. Items can be returned within 14 days with proof of purchase.',q:'What do customers need to return an item?',o:['A credit card','A receipt','A manager’s approval','A new bag'],a:1,e:'proof of purchase = หลักฐานการซื้อ ซึ่งในประกาศคือ receipt (ใบเสร็จ) ข้ออื่นไม่ได้กล่าวถึงในเนื้อความ'},
+{q:'The report ______ by the team before the deadline.',o:['completed','was completed','completing','was complete'],a:1,e:'รายงานเป็นผู้ถูกกระทำ ต้องใช้ passive voice คือ was + V3 (was completed) ข้อ 1 เป็น active ไม่มี object ข้อ 3 และ 4 โครงสร้างผิด'},
+{q:'Neither Tom nor his friends ______ interested in the game.',o:['is','are','was','being'],a:1,e:'กฎ neither...nor: กริยาต้องสอดคล้องกับประธานที่อยู่ใกล้ที่สุด คือ his friends (พหูพจน์) จึงใช้ are'}];
+const T3=(c,o,a,e)=>({ctx:c,q:'ควรทำอย่างไรดีที่สุด',o,a,e});
+const X3=[
+T3('ในที่ประชุมทีม เพื่อนคนหนึ่งเงียบและไม่เคยแสดงความเห็น',['ข้ามไป เพราะเขาคงไม่มีความเห็น','เปิดโอกาสและถามความเห็นเขาอย่างสุภาพ','ประชดว่าทำไมไม่พูดบ้าง','ให้คนที่พูดเก่งตัดสินใจไปเลย'],1,'การทำงานร่วมกันที่ดีคือทำให้ทุกคนมีส่วนร่วม การถามอย่างสุภาพทำให้ได้ความเห็นเพิ่มและไม่กดดัน ข้อ 1 และ 4 ตัดโอกาสเขา ข้อ 3 สร้างความอึดอัด'),
+T3('มีงานด่วน 2 งานจากคนละคน เวลาส่งใกล้เคียงกัน',['ทำงานที่ง่ายกว่าก่อนโดยไม่บอกใคร','ประเมินความเร่งด่วนและความสำคัญ แล้วแจ้งทั้งสองคนเพื่อตกลงลำดับ','ปฏิเสธทั้งสองงาน','ทำสองงานพร้อมกันให้เสร็จแบบรวดๆ'],1,'การบริหารเวลาที่ดีต้องจัดลำดับความสำคัญและสื่อสารกับผู้เกี่ยวข้อง จะได้ตกลงกำหนดส่งที่เป็นไปได้ ข้ออื่นเสี่ยงงานพลาดหรือไม่รับผิดชอบ'),
+T3('คุณพบว่างานที่ส่งไปแล้วมีข้อผิดพลาด แต่ลูกค้ายังไม่ทราบ',['รอดูว่าลูกค้าจะทักไหม','แจ้งหัวหน้า แก้ไข และส่งฉบับที่ถูกต้องพร้อมอธิบายสั้นๆ','ลบไฟล์เดิมแล้วส่งใหม่เงียบๆ','โทษว่าข้อมูลที่ได้รับมาไม่ดี'],1,'ความซื่อสัตย์และความรับผิดชอบคือยอมรับความผิดพลาด แก้ไขทันที และสื่อสารโปร่งใส ข้อ 1 และ 3 ปกปิด ข้อ 4 โยนความผิด'),
+T3('เพื่อนร่วมทีมสองคนเถียงกันรุนแรงเรื่องวิธีทำงาน',['เข้าข้างคนที่สนิทกว่า','ช่วยทบทวนเป้าหมายร่วมของทีม และให้แต่ละคนอธิบายเหตุผลทีละคน','ปล่อยให้เถียงกันจนกว่าจะเหนื่อย','รายงานหัวหน้าทันทีโดยไม่คุยก่อน'],1,'ผู้ที่ทำงานเป็นทีมได้ดีจะช่วยดึงทุกคนกลับมาที่เป้าหมายร่วมและให้ทุกฝ่ายถูกรับฟัง ข้อ 1 ทำให้ทีมแตกแยก ข้อ 3 ไม่แก้ปัญหา ข้อ 4 ข้ามขั้นตอนที่ทำเองได้'),
+T3('ต้องใช้แอพใหม่ในการทำงาน แต่คุณยังใช้ไม่เป็น',['หลีกเลี่ยงงานที่ต้องใช้แอพนั้น','เรียนจากคู่มือหรือวิดีโอ ลองกับงานเล็กๆ ก่อน และถามเมื่อติดขัด','รอให้มีคนมาสอนแบบตัวต่อตัวเท่านั้น','ใช้ไปเรื่อยๆ โดยไม่ตรวจผลลัพธ์'],1,'ทักษะการเรียนรู้ตลอดชีวิตคือเริ่มเรียนด้วยตนเองอย่างเป็นระบบ และขอความช่วยเหลือเมื่อจำเป็น ข้อ 1 และ 3 เป็นฝ่ายรอ ข้อ 4 เสี่ยงผิดพลาด'),
+T3('ผู้บริหารชมผลงานโครงการที่ทำเป็นทีม และถามว่าใครเป็นคนทำ',['บอกว่าเป็นผลงานของตัวเองเป็นหลัก','ยกเครดิตให้ทั้งทีมและบอกบทบาทของแต่ละคนตามจริง','เงียบ ปล่อยให้คนอื่นตอบ','บอกว่าไม่มีอะไรพิเศษ'],1,'ความซื่อสัตย์และการเคารพผู้อื่นคือให้เครดิตตามจริงและยกย่องทีม ข้อ 1 ไม่ซื่อสัตย์ ข้อ 3 และ 4 ทำให้ผลงานของทีมไม่ถูกมองเห็น')];
+function gen(){let s=7;const R=n=>(s=s*16807%2147483647)%n,out=[];
+const mk=(q,v,w,e)=>{if(out.some(z=>z.q===q))return;w=[...new Set(w)].filter(x=>x!==v).slice(0,3);const p=R(4),o=[...w];o.splice(p,0,v);out.push({q,o:o.map(String),a:p,e})};
+for(let i=0;i<60&&out.length<95;i++){
+let a=2+R(8),d=2+R(4),c=1+R(3),t=[a],x=d;for(let k=0;k<5;k++){t.push(t[k]+x);x+=c}
+mk(`${t.slice(0,5).join(', ')}, ?\nตัวเลขถัดไปคืออะไร`,t[5],[t[5]+c,t[5]-c,t[5]+1,t[5]-1,t[5]+2],`ผลต่างของแต่ละคู่คือ ${d}, ${d+c}, ${d+2*c}, ${d+3*c} เพิ่มขึ้นทีละ ${c} ผลต่างถัดไปคือ ${d+4*c} จึงได้ ${t[4]}+${d+4*c}=${t[5]} เคล็ดลับ: ถ้าผลต่างไม่คงที่ ให้หาผลต่างชั้นที่สอง`);
+let g=1+R(5),r=2+R(3),n=g*r**4;
+mk(`${g}, ${g*r}, ${g*r**2}, ${g*r**3}, ?\nตัวเลขถัดไปคืออะไร`,n,[n-r,n+r,g*r**3+r**3,n*2],`แต่ละพจน์เท่ากับพจน์ก่อนหน้าคูณ ${r} (${g}×${r}=${g*r}) จึงได้ ${g*r**3}×${r}=${n} เคล็ดลับ: ถ้าตัวเลขโตเร็ว ให้ลองหาอัตราส่วนระหว่างพจน์`);
+let P0=(5+R(26))*100,x1=10*(1+R(3)),y1=10*(1+R(3)),m1=P0*(100-x1)/100,f=m1*(100-y1)/100;
+mk(`สินค้าราคา ${P0} บาท ลด ${x1}% แล้วลดเพิ่มอีก ${y1}% จากราคาที่ลดแล้ว ต้องจ่ายกี่บาท`,f,[P0*(100-x1-y1)/100,m1,P0*(100-y1)/100,f+50],`ลดครั้งแรกเหลือ ${100-x1}% ของ ${P0} = ${m1} บาท ลดอีกครั้งเหลือ ${100-y1}% ของ ${m1} = ${f} บาท กับดักคือบวกส่วนลดเป็น ${x1+y1}% ซึ่งผิด เพราะส่วนลดซ้อนต้องคูณกัน`);
+let m=1+R(4),k2=m+1+R(3),T0=(m+k2)*(3+R(8)),u=T0/(m+k2),v=k2*u;
+mk(`อัตราส่วนจำนวนเหรียญของ A ต่อ B เป็น ${m}:${k2} รวมกัน ${T0} เหรียญ B มีกี่เหรียญ`,v,[m*u,u,v+u,v-u],`อัตราส่วนรวม ${m}+${k2}=${m+k2} ส่วน หนึ่งส่วนเท่ากับ ${T0}÷${m+k2}=${u} B มี ${k2} ส่วน จึงเท่ากับ ${k2}×${u}=${v} เหรียญ ตัวเลือก ${m*u} คือจำนวนเหรียญของ A`);
+let A=60+R(21),d2=1+R(5),B=A+d2,z=6*B-5*A;
+mk(`คะแนนเฉลี่ยของนักเรียน 5 คนคือ ${A} เมื่อมีนักเรียนคนที่ 6 เข้ามา ค่าเฉลี่ยเป็น ${B} คนที่ 6 ได้กี่คะแนน`,z,[B,A+5*d2,A+7*d2,5*B-4*A],`ผลรวม 5 คนแรก = 5×${A} = ${5*A} ผลรวม 6 คน = 6×${B} = ${6*B} คนที่ 6 ได้ ${6*B}−${5*A} = ${z} คะแนน`)}
+return out}
+function qmaker(){let s=11;const R=n=>(s=s*16807%2147483647)%n,out=[];const add=(q,v,w,e,ctx)=>{w=[...new Set(w)].filter(x=>x!==v).slice(0,3);if(out.some(z=>z.q===q&&z.ctx===ctx))return;const p=R(4),o=[...w];o.splice(p,0,v);out.push({ctx,q,o:o.map(String),a:p,e})};return{R,out,add}}
+function gen1(){const{R,out,add}=qmaker();
+const V=[['go','goes','went','gone','going','to the market'],['eat','eats','ate','eaten','eating','lunch'],['write','writes','wrote','written','writing','a letter'],['take','takes','took','taken','taking','a photo'],['see','sees','saw','seen','seeing','a movie'],['buy','buys','bought','bought','buying','a new phone'],['make','makes','made','made','making','a cake'],['give','gives','gave','given','giving','a gift'],['begin','begins','began','begun','beginning','the lesson'],['drive','drives','drove','driven','driving','to work']];
+const S=[['She',1],['He',1],['My brother',1],['The students',0],['We',0],['They',0]],TM=['yesterday','last week','two days ago','last night'];
+const CV=[['Thank you so much for your help.','You’re welcome.','I’m sorry.','Never mind your help.','Good luck to you.'],['Excuse me, could you tell me the way to the station?','Sure. Go straight and turn left.','Yes, I can do it myself.','I don’t like trains.','It is five o’clock.'],['Would you like some more coffee?','No, thanks. I’ve had enough.','Yes, I would like a coffee yesterday.','I like coffee machine.','Not at all, it’s expensive.'],['I’m sorry, I forgot to bring the book.','That’s all right. You can bring it tomorrow.','You should be ashamed.','Why do you like books?','Thank you for forgetting.'],['Congratulations on your promotion!','Thank you. That’s very kind of you.','Sorry to hear that.','It doesn’t matter.','Please don’t.'],['Do you mind if I open the door?','Not at all. Go ahead.','Yes, please go ahead.','Sure, I mind.','I’m opening the door.'],['How was your trip to Phuket?','It was wonderful. The beaches were beautiful.','I will go there next year.','It is a long way.','Because I like the sea.'],['Could I speak to Ms. Anna, please?','Sorry, she’s in a meeting. Can I take a message?','Yes, I speak to her.','She is Anna.','I’m calling you now.'],['I’m feeling a bit dizzy today.','You should take a rest and see a doctor.','You should eat more candy.','I’m dizzy too much.','What a lovely day!'],['Let’s meet at 6 p.m. in front of the cinema.','Sounds good. See you then.','I never meet cinema.','It is six o’clock now.','Please don’t forget your lunch.']];
+const TP=[['7 a.m.','at'],['noon','at'],['night','at'],['midnight','at'],['6.30 p.m.','at'],['Monday','on'],['Friday evening','on'],['5 May','on'],['my birthday','on'],['Christmas Day','on'],['July','in'],['2026','in'],['the morning','in'],['the summer','in'],['the 21st century','in']],F=['We will meet ______ ','The shop opens ______ ','I usually study ______ '];
+const RP={at:'at ใช้กับเวลาเฉพาะเจาะจงหรือช่วงสั้นๆ เช่น 7 a.m., noon, night',on:'on ใช้กับวันและวันที่ เช่น Monday, 5 May, my birthday',in:'in ใช้กับเดือน ปี ฤดู และช่วงของวัน เช่น July, 2026, the morning'};
+const N=['Mali','Somchai','Ploy','Nattapong','Anna','Ken'],J=[['nurse','a hospital'],['teacher','a school'],['baker','a bakery'],['engineer','a factory']];
+for(let i=0;i<80&&out.length<90;i++){
+const [b,s3,p2,p3,ing,c]=V[R(10)],[sb,t]=S[R(6)],k=i%5,tm=TM[R(4)];
+if(k==0)add(`${sb} ______ ${c} ${tm}.`,p2,[b,s3,p3,ing],`${tm} บอกเวลาในอดีต จึงใช้ past simple (V2) คือ ${p2} ส่วนกริยาช่อง 3 ต้องมี have/has หรือ be นำหน้า`);
+if(k==1)add(`${sb} ${t?'has':'have'} already ______ ${c}.`,p3,[b,s3,p2,ing],`have/has + V3 คือ present perfect จึงใช้กริยาช่อง 3 = ${p3}`);
+if(k==2)add(`${sb} usually ______ ${c} on weekends.`,t?s3:b,[t?b:s3,p2,ing,p3],t?`${sb} เป็นเอกพจน์บุรุษที่ 3 ใน present simple กริยาต้องเติม s/es จึงใช้ ${s3}`:`${sb} เป็นพหูพจน์ ใช้กริยาช่อง 1 ไม่เติม s จึงใช้ ${b}`);
+if(k==3)add(`Tomorrow, ${sb} will ______ ${c}.`,b,[s3,p2,ing,p3],`หลัง will ใช้กริยาช่อง 1 (V1) เสมอ จึงใช้ ${b}`);
+if(k==4)add(`Right now, ${sb} ${t?'is':'are'} ______ ${c}.`,ing,[b,s3,p2,p3],`Right now บอกเหตุการณ์ที่กำลังเกิดขึ้น ใช้ is/are + V-ing จึงใช้ ${ing}`);
+const [jb,pl]=J[R(4)],nm=N[R(6)],st=6+R(4),fn=3+R(4),hr=12+fn-st,r=i%3,cx=`${nm} works as ${/^[aeiou]/.test(jb)?'an':'a'} ${jb} at ${pl}. ${nm} starts work at ${st}:00 a.m. and finishes at ${fn}:00 p.m. every day.`;
+if(r==0)add(`What time does ${nm} finish work?`,`${fn}:00 p.m.`,[`${st}:00 a.m.`,`${fn+1}:00 p.m.`,`${fn-1}:00 p.m.`],`เนื้อเรื่องบอกว่า finishes at ${fn}:00 p.m. ส่วน ${st}:00 a.m. คือเวลาเริ่มงาน`,cx);
+if(r==1)add(`How many hours does ${nm} work each day?`,`${hr} hours`,[`${hr+1} hours`,`${hr-1} hours`,`${hr+2} hours`],`เริ่ม ${st}:00 a.m. เลิก ${fn}:00 p.m. (คือ ${12+fn}:00 น.) ทำงาน ${12+fn}−${st} = ${hr} ชั่วโมง`,cx);
+if(r==2)add(`Where does ${nm} work?`,pl,J.map(x=>x[1]),`ประโยคแรกบอกว่า ${nm} ทำงานที่ ${pl}`,cx);
+if(i<45){const [x,v]=TP[i%15];add(F[(i/15|0)%3]+x+'.',v,['at','on','in','by'],`คำตอบคือ ${v} เพราะ ${RP[v]} ส่วน by แปลว่า ภายในเวลา ไม่ใช่เวลาที่เกิดเหตุการณ์`)}
+if(i<10){const [a,v,...w]=CV[i];add('เลือกประโยคตอบที่เหมาะสมที่สุด',v,w,`${v} สุภาพและสอดคล้องกับบริบทของบทสนทนา ส่วนตัวเลือกอื่นไม่ตรงกับสิ่งที่ถูกถามหรือไม่สุภาพ`,'A: '+a+'\nB: ______')}}
+return out}
+function gen3(){const{out,add}=qmaker();
+const ST=['ทำโปรเจกต์กลุ่ม','ทำกิจกรรมชมรม','ฝึกงานช่วงปิดเทอม','ไปค่ายอาสา'];
+const C=[
+[['เพื่อนสองคนเถียงกันรุนแรงเรื่องวิธีทำงาน','สมาชิกคนหนึ่งไม่พอใจที่งานแบ่งไม่เท่ากัน','คุณมีความเห็นขัดกับเพื่อนร่วมทีมเรื่องแนวทางทำงาน'],['รับฟังทุกฝ่าย ทบทวนเป้าหมายร่วม แล้วหาข้อตกลงที่ทุกคนรับได้','เข้าข้างฝ่ายที่คุณสนิทด้วย','ปล่อยให้เถียงกันไปจนเหนื่อยเอง','ตัดสินแทนทุกคนโดยไม่ฟังเหตุผล'],'การจัดการความขัดแย้งต้องรับฟังทุกฝ่ายและมุ่งเป้าหมายร่วมกัน'],
+[['ถูกวิจารณ์ผลงานต่อหน้าทุกคน','ได้รับคำแนะนำให้แก้งานที่ทำเสร็จไปแล้ว','ได้คะแนนประเมินต่ำกว่าที่คาดไว้'],['ขอบคุณ ถามรายละเอียด แล้วนำไปปรับปรุงพร้อมกำหนดเวลา','โต้แย้งทันทีเพื่อปกป้องตัวเอง','เก็บความรู้สึกไว้และไม่แก้ไขอะไร','ตอบโต้ด้วยการวิจารณ์งานของคนอื่นกลับ'],'การรับ feedback อย่างเปิดใจและนำไปพัฒนาคือสมรรถนะการเรียนรู้และปรับตัว'],
+[['มีงานด่วนหลายงานเข้ามาพร้อมกัน','เหลือเวลาน้อยแต่งานยังเหลือมาก','มีนัดซ้อนกันสองกิจกรรม'],['จัดลำดับความสำคัญและความเร่งด่วน แล้วแจ้งผู้เกี่ยวข้องเพื่อปรับกำหนดที่เหมาะสม','ทำงานที่ชอบก่อนโดยไม่ดูกำหนดส่ง','ทำทุกอย่างพร้อมกันให้เสร็จแบบผ่านๆ','เลื่อนทุกงานโดยไม่บอกใคร'],'การบริหารเวลาที่ดีต้องจัดลำดับความสำคัญและสื่อสารกับผู้เกี่ยวข้อง'],
+[['พบว่าตนเองทำข้อมูลในงานผิดพลาด','ทำอุปกรณ์ส่วนกลางเสียหายโดยไม่ได้ตั้งใจ','ส่งงานช้าเพราะบริหารเวลาไม่ดี'],['ยอมรับความผิดพลาด แจ้งผู้เกี่ยวข้อง แล้วแก้ไขและป้องกันไม่ให้เกิดซ้ำ','ปิดเงียบและหวังว่าไม่มีใครสังเกต','โยนความผิดให้ผู้อื่น','อ้างว่าเป็นปัญหาของระบบ'],'ความซื่อสัตย์และรับผิดชอบคือยอมรับ แจ้ง และแก้ไขความผิดพลาดของตนเอง'],
+[['ต้องใช้เครื่องมือที่ไม่เคยใช้','ได้รับมอบหมายหัวข้อที่ไม่คุ้นเคย','ต้องเรียนทักษะใหม่ให้ทันกำหนด'],['วางแผนเรียนรู้ ศึกษาจากแหล่งที่เชื่อถือได้ ลองทำ และขอคำแนะนำเมื่อติดขัด','หลีกเลี่ยงงานนั้น','รอให้คนอื่นมาสอนทุกขั้นตอน','ลองมั่วๆ โดยไม่ตรวจสอบผลลัพธ์'],'การเรียนรู้สิ่งใหม่ต้องมีความริเริ่ม วางแผน และรู้จักขอความช่วยเหลือเมื่อจำเป็น'],
+[['สมาชิกเข้าใจงานของตัวเองไม่ตรงกับที่ตกลงกัน','คุณต้องอธิบายเรื่องซับซ้อนให้คนที่ไม่มีพื้นฐาน','ข้อความในกลุ่มแชตทำให้เกิดความเข้าใจผิด'],['สื่อสารให้ชัดด้วยภาษาง่าย ตรวจสอบความเข้าใจ และสรุปสิ่งที่ตกลงเป็นลายลักษณ์อักษร','พูดเร็วๆ แล้วถือว่าทุกคนเข้าใจ','ใช้ศัพท์เทคนิคให้ดูเก่ง','ปล่อยให้เข้าใจผิดต่อไป'],'การสื่อสารที่ดีต้องชัดเจน เข้าใจง่าย และมีการยืนยันความเข้าใจร่วมกัน'],
+[['งบประมาณลดลงจากที่วางไว้','แผนเดิมใช้ไม่ได้ผลเมื่อลงมือทำจริง','อุปกรณ์สำคัญไม่พร้อมก่อนวันงาน'],['วิเคราะห์สาเหตุ ระดมทางเลือก เลือกแนวทางที่เหมาะสม และทดลองทำ','ยกเลิกทั้งโครงการทันที','ทำตามแผนเดิมต่อโดยไม่ปรับอะไร','รอให้ผู้อื่นแก้ปัญหาให้'],'การแก้ปัญหาเชิงสร้างสรรค์เริ่มจากวิเคราะห์สาเหตุและคิดทางเลือกหลายทาง'],
+[['เพื่อนร่วมทีมดูเครียดและทำงานตามไม่ทัน','สมาชิกใหม่ยังไม่เข้าใจขั้นตอนของทีม','ทีมขาดแรงจูงใจหลังทำงานหนักมานาน'],['สอบถามความต้องการ เสนอความช่วยเหลือที่เหมาะสม และให้กำลังใจอย่างจริงใจ','ปล่อยให้จัดการเองทั้งหมด','ทำงานแทนจนเขาไม่ได้เรียนรู้','บอกให้พยายามมากขึ้นโดยไม่ฟังปัญหา'],'การเป็นผู้นำและผู้ช่วยที่ดีคือรับฟัง ช่วยเหลือพอเหมาะ และสร้างกำลังใจ']];
+ST.forEach(st=>[0,1,2].forEach(p=>C.forEach(c=>add('ควรทำอย่างไรดีที่สุด',c[1][0],c[1].slice(1),c[2]+' ส่วนตัวเลือกอื่นเป็นการเพิกเฉย โทษผู้อื่น หรือหลบเลี่ยง ซึ่งไม่แก้ที่ต้นเหตุและขาดความรับผิดชอบ',`ระหว่าง${st} ${c[0][p]}`))));
+return out}
+MORE.t1.push(...X1,...gen1());MORE.t2.push(...gen());MORE.t3.push(...X3,...gen3());
+SECTIONS.forEach(s=>{s.qs.push(...MORE[s.id]);s.qs.forEach((q,i)=>q.k=s.id+i)});
+let P={n:0,r:0,w:{},m:{},goal:20,h:{}},T,shuf=false,cnt=10;
+const day=(t=Date.now())=>new Date(t-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const bump=n=>{const d=day();P.h[d]=(P.h[d]||0)+n};
+const streak=()=>{let s=0,t=Date.now();if((P.h[day(t)]||0)<P.goal)t-=864e5;while((P.h[day(t)]||0)>=P.goal){s++;t-=864e5}return s};
+const ctSel=()=>`<label>จำนวนข้อ <select id='ct'>${[5,10,15,20,30,50,100,0].map(v=>`<option value='${v}'${v===cnt?' selected':''}>${v||'ทั้งหมด'}</option>`).join('')}</select></label>`;
+const goalHtml=()=>{const td=P.h[day()]||0,g=P.goal;return `<div class='goal'><div class='top'><b>เป้าหมายวันนี้ ${td}/${g} ข้อ</b><span class='mute'>🔥 ต่อเนื่อง ${streak()} วัน</span></div><div class='bar'><i style='width:${Math.min(100,td/g*100)}%'></i></div><label>ตั้งเป้าต่อวัน <select id='gl'>${[10,20,30,50,100].map(v=>`<option value='${v}'${v===g?' selected':''}>${v} ข้อ</option>`).join('')}</select></label> ${td>=g?'ทำครบเป้าแล้ว เยี่ยมมาก':'อีก '+(g-td)+' ข้อถึงเป้า'}</div>`};
+try{P=Object.assign(P,JSON.parse(localStorage.getItem("tgat2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("tgat2",JSON.stringify(P))}catch(e){}};
+const ICON={t1:"🗣️",t2:"🧠",t3:"🤝"};
+const pool=f=>SECTIONS.flatMap(s=>s.qs.filter(f).map(q=>({...q,sec:s})));
+function home(){clearInterval(T);S=null;
+const a=P.n?Math.round(P.r/P.n*100):0,w=Object.keys(P.w).length,m=Object.keys(P.m).length;
+app.innerHTML=`<section class="hero"><button class="theme" id="th" aria-label="สลับโหมดสว่างและมืด">◐</button><h1>TGAT Prep สำหรับ Dek70</h1><p>ฝึกทำโจทย์ อ่านเฉลยละเอียด และจับเวลาเหมือนสอบจริง</p></section><div class="stats"><div><b>${P.n}</b>ข้อที่ทำแล้ว</div><div><b>${a}%</b>ตอบถูก</div><div><b>${w}</b>ในสมุดข้อผิด</div><div><b>${m}</b>บุ๊กมาร์ก</div></div>${goalHtml()}<div class="tools">${ctSel()}<button class="btn ghost" id="rw" ${w?"":"disabled"}>ทบทวนข้อที่ผิด</button><button class="btn ghost" id="bm" ${m?"":"disabled"}>ข้อที่บุ๊กมาร์ก</button><label><input type="checkbox" id="sh" ${shuf?"checked":""}> สุ่มลำดับข้อ</label></div>`+
+SECTIONS.map(s=>`<div class="sec2" style="--c:${s.color}"><div class="ic">${ICON[s.id]}</div><div><b>${s.name}</b><p class="mute">${s.desc}</p><p class="mute">${s.qs.length} ข้อ · คะแนนสูงสุด ${best[s.id]!=null?best[s.id]:"-"}</p><div class="row"><button class="btn" data-m="p" data-id="${s.id}">ฝึกทำ</button><button class="btn ghost" data-m="t" data-id="${s.id}">จำลองสอบจับเวลา</button></div></div></div>`).join("");
+document.getElementById("th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+document.getElementById("sh").onchange=e=>shuf=e.target.checked;document.getElementById("ct").onchange=e=>cnt=+e.target.value;document.getElementById("gl").onchange=e=>{P.goal=+e.target.value;save();home()};
+document.getElementById("rw").onclick=()=>begin(pool(q=>P.w[q.k]),"ทบทวนข้อที่ผิด","p");
+document.getElementById("bm").onclick=()=>begin(pool(q=>P.m[q.k]),"ข้อที่บุ๊กมาร์ก","p");
+app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const s=SECTIONS.find(x=>x.id===b.dataset.id);begin(s.qs.map(q=>({...q,sec:s})),s.name,b.dataset.m,s.id)})}
+function begin(list,title,mode,id){if(shuf||(cnt&&cnt<list.length))list=[...list].sort(()=>Math.random()-.5);if(cnt)list=list.slice(0,cnt);clearInterval(T);S={list,title,mode,id,i:0,ans:[]};if(mode==="t"){S.end=Date.now()+list.length*90000;T=setInterval(tick,1000)}draw();scrollTo(0,0)}
+function tick(){const t=Math.max(0,Math.round((S.end-Date.now())/1000)),el=document.getElementById("tm");if(el){el.textContent="เหลือเวลา "+String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");el.classList.toggle("low",t<60)}if(!t)finish()}
+function draw(){const {list,i,mode}=S,q=list[i],d=S.ans[i]!==undefined,pr=mode==="p",last=i+1===list.length;
+let h=`<div class="top"><button class="btn ghost" id="bk">ออก</button>${pr?"":`<span class="tm" id="tm"></span>`}<span class="mute">ข้อ ${i+1}/${list.length}</span></div><div class="bar"><i style="width:${(i+(d&&pr?1:0))/list.length*100}%"></i></div><h2>${S.title}</h2><div class="card">`;
+if(pr)h+=`<button class="mk" id="mk">${P.m[q.k]?"★ บุ๊กมาร์กแล้ว":"☆ บุ๊กมาร์ก"}</button>`;
+if(q.ctx)h+=`<div class="ctx">${esc(q.ctx)}</div>`;
+h+=`<div class="q">${esc(q.q)}</div>`;
+q.o.forEach((o,k)=>{let c="";if(d&&pr){if(k===q.a)c="ok";else if(k===S.ans[i])c="no"}else if(d&&k===S.ans[i])c="pick";
+h+=`<button class="opt ${c}" data-k="${k}" ${d&&pr?"disabled":""}><span>${L[k]}.</span><span>${esc(o)}</span></button>`});
+if(d&&pr){const r=S.ans[i]===q.a;h+=`<div class="exp"><h3 class="${r?"verdict-ok":"verdict-no"}">${r?"ถูกต้อง":"ยังไม่ถูก เฉลยคือข้อ "+L[q.a]}</h3><p>${esc(q.e)}</p></div>`}
+h+=`</div>`;
+if(d||!pr)h+=`<p style="text-align:right;margin-top:16px"><button class="btn" id="next">${last?(pr?"ดูสรุปคะแนน":"ส่งข้อสอบ"):"ข้อถัดไป"}</button></p>`;
+app.innerHTML=h;
+document.getElementById("bk").onclick=home;
+const mk=document.getElementById("mk");if(mk)mk.onclick=()=>{P.m[q.k]?delete P.m[q.k]:P.m[q.k]=1;save();draw()};
+app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;S.ans[i]=k;if(pr){P.n++;bump(1);if(k===q.a){P.r++;delete P.w[q.k]}else P.w[q.k]=1;save()}draw()});
+document.getElementById("next").onclick=()=>{if(last)finish();else{S.i++;draw();scrollTo(0,0)}};
+if(!pr)tick()}
+function finish(){clearInterval(T);const {list,ans,mode,id}=S;
+if(mode==="t"){ans.forEach((a,k)=>{if(a===undefined)return;P.n++;bump(1);if(a===list[k].a){P.r++;delete P.w[list[k].k]}else P.w[list[k].k]=1});save()}
+const sc=list.filter((q,k)=>ans[k]===q.a).length,pct=Math.round(sc/list.length*100);
+if(id&&(best[id]==null||sc>best[id])){best[id]=sc;try{localStorage.setItem("tgat-best",JSON.stringify(best))}catch(e){}}
+app.innerHTML=`<h2>${S.title}</h2><div class="card"><div class="score">${sc}/${list.length}</div><p class="mute">คิดเป็น ${pct}% ${pct===100?"ยอดเยี่ยมมาก":pct>=60?"ทำได้ดี ทบทวนข้อที่พลาดต่อได้เลย":"ลองอ่านเฉลยแล้วทำใหม่อีกรอบ"}</p>`+
+list.map((q,k)=>{const r=ans[k]===q.a;return `<details class="rev"><summary><span class="tag ${r?"ok":"no"}">ข้อ ${k+1} ${r?"ถูก":ans[k]===undefined?"ไม่ได้ตอบ":"ผิด"}</span> ${esc(q.q).split("\n")[0]}</summary><p><b>เฉลยข้อ ${L[q.a]}:</b> ${esc(q.o[q.a])}</p><p>${esc(q.e)}</p></details>`}).join("")+
+`</div><p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">ทำอีกครั้ง</button><button class="btn ghost" id="hm">กลับหน้าหลัก</button></p>`;
+document.getElementById("again").onclick=()=>begin(list,S.title,mode,id);
+document.getElementById("hm").onclick=home;scrollTo(0,0)}
+home();
 </script>
 </body>
 </html>
